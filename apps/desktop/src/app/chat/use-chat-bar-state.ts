@@ -13,7 +13,6 @@ import type { ChatBarState } from './composer/types'
 interface ChatBarStateOptions {
   activeGatewayProfile: string
   activeSessionId: null | string
-  contextSuggestions: ChatBarState['tools']['suggestions']
   currentModel: string
   currentProvider: string
   gateway: HermesGateway | null
@@ -30,7 +29,6 @@ interface ChatBarStateOptions {
 export function useChatBarState({
   activeGatewayProfile,
   activeSessionId,
-  contextSuggestions,
   currentModel,
   currentProvider,
   gateway,
@@ -88,8 +86,7 @@ export function useChatBarState({
       },
       tools: {
         enabled: true,
-        label: t.composer.addContext,
-        suggestions: contextSuggestions
+        label: t.composer.addContext
       },
       voice: {
         enabled: true,
@@ -97,7 +94,6 @@ export function useChatBarState({
       }
     }),
     [
-      contextSuggestions,
       contextWindow,
       currentModel,
       currentProvider,

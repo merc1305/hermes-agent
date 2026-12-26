@@ -1900,6 +1900,7 @@
   "skills.plugins.updateConsentBody": ["ar","ja","zh","zh-hant"],
   "skills.plugins.updateConsentConfirm": ["ar","ja","zh","zh-hant"],
   "skills.plugins.updateConsentTitle": ["ar","ja","zh","zh-hant"],
+  "skills.plugins.updateDesktopHalfFailed": ["ar","ja","zh-hant"],
   "skills.plugins.updateFailed": ["ar","ja","zh-hant"],
   "skills.plugins.updateScanBlocked": ["ar","ja","zh","zh-hant"],
   "skills.plugins.updateScanBody": ["ar","ja","zh","zh-hant"],

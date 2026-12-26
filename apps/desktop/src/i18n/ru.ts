@@ -34,6 +34,7 @@ import { ruPluginSettings, ruPluginsTab } from './ru_plugins'
 import { RU_NOUN, RU_PLURAL } from './ru_plural'
 import { ruPreviewWeb } from './ru_preview_web'
 import { ruProjects } from './ru_projects'
+import { ruPromptCache } from './ru_prompt_cache'
 import { ruReportExport } from './ru_report_export'
 import { ruSharedMetrics } from './ru_shared_metrics'
 import { ruThemePicker } from './ru_theme_picker'
@@ -2612,6 +2613,8 @@ export const ruOverrides = {
     pinnedBadge: sha => `закреплён @ ${sha}`,
     updateToPin: sha => `Обновить до ${sha}`,
     updateFailed: name => `Не удалось обновить ${name}`,
+    updateDesktopHalfFailed: (name, reason) =>
+      `Плагин «${name}» обновлён в Hermes, но обновить его страницу в приложении не удалось.${reason ? ` ${reason}` : ''}`,
     updated: name => `${name} обновлён до текущего закрепления каталога. Перезапустите шлюз, чтобы применить.`,
     updateConsentTitle: (name: string) => `${name} запрашивает новые разрешения`,
     updateConsentBody: (name: string, sha: string) =>
@@ -3930,6 +3933,7 @@ export const ruOverrides = {
     markAllRead: 'Отметить все как прочитанные'
   },
   composer: {
+    imageAttachmentLimit: limit => `В сообщении может быть не более ${limit} изображений. Удалите лишние и отправьте снова.`,
     ...portalComposerCopy.ru,
     message: 'Сообщение',
     switchingProfile: profile => `Переключение на ${profile}…`,
@@ -4800,12 +4804,7 @@ export const ruOverrides = {
       closeCommandCenter: 'Закрыть командный центр',
       openCommandCenter: 'Открыть командный центр',
       showTerminal: 'Показать терминал',
-      promptCacheLive: 'Кэш активен',
-      promptCacheCold: 'Кэш остыл',
-      promptCacheLiveTitle: until =>
-        `Кэш промпта активен до ${until} — следующее сообщение использует его, обойдётся дешевле и начнётся быстрее`,
-      promptCacheColdTitle: 'Кэш промпта остыл — следующее сообщение заново обработает весь промпт по полной цене',
-      togglePromptCache: 'Кэш промпта',
+      promptCache: ruPromptCache,
       hideTerminal: 'Скрыть терминал',
       gateway: 'Шлюз',
       backend: 'Бэкенд',
@@ -5006,6 +5005,7 @@ export const ruOverrides = {
     largeBody: (label, size) => `${label} — ${size}. Загрузка больших файлов может занять некоторое время.`,
     previewAnyway: 'Предпросмотр всё равно',
     truncated: 'Предпросмотр обрезан по лимиту размера.',
+    notUtf8: 'Файл не в кодировке UTF-8: часть символов не отображается, поэтому здесь он только для чтения.',
     noInlineTitle: 'Нет inline-предпросмотра',
     noInlineBody: mimeType => `${mimeType || 'Этот тип файла'} всё равно можно прикрепить как контекст.`,
     edit: 'Изменить',
@@ -5394,6 +5394,10 @@ export const ruOverrides = {
       failedOne: '1 шаг не удался',
       failedMany: count => `${count} ${RU_NOUN(count, 'шаг не удался', 'шага не удалось', 'шагов не удалось')}`,
       statusRunning: 'Выполняется',
+      delegateDone: (done, total) => `Готово: ${done} из ${total}`,
+      delegateRunning: count => `Выполняется: ${count}`,
+      delegateWaiting: count => `Ожидает: ${count}`,
+      delegateCancelled: count => `Отменено: ${count}`,
       statusError: 'Ошибка',
       statusRecovered: 'Восстановлено',
       statusDone: 'Готово',
